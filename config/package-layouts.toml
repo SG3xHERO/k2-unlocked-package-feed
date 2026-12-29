@@ -120,6 +120,10 @@ settings_models = { "camera/{model}.cfg" = "k2-unlocked-services/camera.cfg" }
 replaces = ["k2-unlocked-config"]
 restart_services = ["k2-camera"]
 
+# Releases before base K2 support do not contain these files.
+[packages.k2-unlocked-camera.optional_files]
+"K2.cfg" = "/etc/k2-unlocked/defaults/camera/K2.cfg"
+
 [packages.k2-unlocked-camera.files]
 "K2Plus.cfg" = "/etc/k2-unlocked/defaults/camera/K2Plus.cfg"
 "K2Pro.cfg" = "/etc/k2-unlocked/defaults/camera/K2Pro.cfg"
@@ -149,6 +153,11 @@ settings_scope = "printer"
 settings_models = { "klipper/{model}.cfg" = "printer.cfg", "klipper/cartographer-{model}.cfg" = "cartographer.cfg" }
 restart_services = ["k2-klipper"]
 restart_fail_fast = true
+
+# Releases before base K2 support do not contain these files.
+[packages.k2-unlocked-config.optional_files]
+"printer/klipper/models/k2.cfg" = "/etc/k2-unlocked/defaults/klipper/K2.cfg"
+"printer/klipper/models/cartographer-k2.cfg" = "/etc/k2-unlocked/defaults/klipper/cartographer-K2.cfg"
 
 [packages.k2-unlocked-config.files]
 "LICENSE" = "/usr/share/licenses/k2-unlocked-config/LICENSE"

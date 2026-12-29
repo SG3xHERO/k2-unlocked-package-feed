@@ -208,8 +208,8 @@ class FeedTests(unittest.TestCase):
                              f"/etc/k2-unlocked/defaults/{component}/{filename}")
             self.assertEqual(layout["replaces"], ["k2-unlocked-config"])
         camera = packages["k2-unlocked-camera"]
-        for model in ("K2Plus", "K2Pro"):
-            self.assertEqual(camera["files"][model + ".cfg"],
+        for kind, model in (("files", "K2Plus"), ("files", "K2Pro"), ("optional_files", "K2")):
+            self.assertEqual(camera[kind][model + ".cfg"],
                              f"/etc/k2-unlocked/defaults/camera/{model}.cfg")
         self.assertEqual(camera["settings_models"],
                          {"camera/{model}.cfg": "k2-unlocked-services/camera.cfg"})
@@ -224,10 +224,16 @@ class FeedTests(unittest.TestCase):
             payload = Path(temp)
             defaults = payload / "etc/k2-unlocked/defaults/camera"
             defaults.mkdir(parents=True)
-            for model in ("K2Plus", "K2Pro"):
+            for model in ("K2Plus", "K2Pro", "K2"):
                 (defaults / (model + ".cfg")).write_text("[camera]\n")
             FEED.write_settings_manifest(payload, layout)
             manifest = payload / "etc/k2-unlocked/defaults/manifests/camera.json"
+            self.assertEqual(json.loads(manifest.read_text()), [
+                {"source": "camera/{model}.cfg", "target": "k2-unlocked-services/camera.cfg"}])
+            manifest.unlink()
+            # Releases before base K2 support still package the other models.
+            (defaults / "K2.cfg").unlink()
+            FEED.write_settings_manifest(payload, layout)
             self.assertEqual(json.loads(manifest.read_text()), [
                 {"source": "camera/{model}.cfg", "target": "k2-unlocked-services/camera.cfg"}])
             manifest.unlink()
@@ -260,7 +266,7 @@ class FeedTests(unittest.TestCase):
         layout = packages["k2-unlocked-config"]
         with tempfile.TemporaryDirectory() as temp:
             payload = Path(temp)
-            for path in layout["files"].values():
+            for path in (layout["files"] | layout["optional_files"]).values():
                 if path.startswith("/etc/k2-unlocked/defaults/"):
                     target = payload / path.lstrip("/")
                     target.parent.mkdir(parents=True, exist_ok=True)
@@ -273,6 +279,7 @@ class FeedTests(unittest.TestCase):
             self.assertEqual(rows["klipper/cartographer-macros.cfg"], "cartographer-macros.cfg")
             self.assertNotIn("klipper/K2Plus.cfg", rows)
             self.assertNotIn("klipper/K2Pro.cfg", rows)
+            self.assertNotIn("klipper/K2.cfg", rows)
             self.assertSetEqual(set(rows.values()), {path.removeprefix("/etc/k2-unlocked/defaults/klipper/")
                 for path in layout["files"].values() if path.startswith("/etc/k2-unlocked/defaults/")
                 and not path.endswith(("K2Plus.cfg", "K2Pro.cfg"))}

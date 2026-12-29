@@ -63,11 +63,11 @@ contents recursively. The builder rejects missing, overlapping or unmapped
 payload files, unsafe archive paths, unsupported file types, and privileged
 file modes. Use `optional_files` only for explicitly named files that are absent
 from some supported payload versions, such as the retired Print Watch JPEG
-notice. An optional file is installed when present; missing required files and
-unmapped archive members still fail packaging.
+notice or the base K2 profiles. An optional file is installed when present;
+missing required files and unmapped archive members still fail packaging.
 
 The generated camera settings manifest maps `camera/{model}.cfg` to the single
-installed `k2-unlocked-services/camera.cfg`. K2 application settings gets `K2Plus` or `K2Pro`
+installed `k2-unlocked-services/camera.cfg`. K2 application settings gets `K2Plus`, `K2Pro`, or `K2`
 from K2 System and selects that source; the camera service keeps reading the
 same installed path.
 
@@ -80,6 +80,7 @@ k2-unlocked-camera-1.0.0-r0.apk
 ├── /etc/init.d/k2-camera
 ├── /etc/k2-unlocked/defaults/camera/K2Plus.cfg
 ├── /etc/k2-unlocked/defaults/camera/K2Pro.cfg
+├── /etc/k2-unlocked/defaults/camera/K2.cfg
 ├── /etc/k2-unlocked/defaults/manifests/camera.json
 └── /usr/share/k2-unlocked/apk-restart/k2-unlocked-camera/version
 ```
