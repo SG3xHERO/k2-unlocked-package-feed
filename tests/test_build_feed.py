@@ -208,7 +208,7 @@ class FeedTests(unittest.TestCase):
                              f"/etc/k2-unlocked/defaults/{component}/{filename}")
             self.assertEqual(layout["replaces"], ["k2-unlocked-config"])
         camera = packages["k2-unlocked-camera"]
-        for model in ("K2Plus", "K2Pro"):
+        for model in ("K2Plus", "K2Pro", "K2"):
             self.assertEqual(camera["files"][model + ".cfg"],
                              f"/etc/k2-unlocked/defaults/camera/{model}.cfg")
         self.assertEqual(camera["settings_models"],
@@ -224,7 +224,7 @@ class FeedTests(unittest.TestCase):
             payload = Path(temp)
             defaults = payload / "etc/k2-unlocked/defaults/camera"
             defaults.mkdir(parents=True)
-            for model in ("K2Plus", "K2Pro"):
+            for model in ("K2Plus", "K2Pro", "K2"):
                 (defaults / (model + ".cfg")).write_text("[camera]\n")
             FEED.write_settings_manifest(payload, layout)
             manifest = payload / "etc/k2-unlocked/defaults/manifests/camera.json"
@@ -273,9 +273,10 @@ class FeedTests(unittest.TestCase):
             self.assertEqual(rows["klipper/cartographer-macros.cfg"], "cartographer-macros.cfg")
             self.assertNotIn("klipper/K2Plus.cfg", rows)
             self.assertNotIn("klipper/K2Pro.cfg", rows)
+            self.assertNotIn("klipper/K2.cfg", rows)
             self.assertSetEqual(set(rows.values()), {path.removeprefix("/etc/k2-unlocked/defaults/klipper/")
                 for path in layout["files"].values() if path.startswith("/etc/k2-unlocked/defaults/")
-                and not path.endswith(("K2Plus.cfg", "K2Pro.cfg"))}
+                and not path.endswith(("K2Plus.cfg", "K2Pro.cfg", "K2.cfg"))}
                 | {"printer.cfg", "cartographer.cfg"})
 
     def test_application_trigger_applies_only_its_scope_and_stops_on_failure(self):

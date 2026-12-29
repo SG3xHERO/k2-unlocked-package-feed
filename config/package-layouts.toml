@@ -123,6 +123,7 @@ restart_services = ["k2-camera"]
 [packages.k2-unlocked-camera.files]
 "K2Plus.cfg" = "/etc/k2-unlocked/defaults/camera/K2Plus.cfg"
 "K2Pro.cfg" = "/etc/k2-unlocked/defaults/camera/K2Pro.cfg"
+"K2.cfg" = "/etc/k2-unlocked/defaults/camera/K2.cfg"
 "k2-camera.init" = "/etc/init.d/k2-camera"
 
 [packages.k2-unlocked-camera.directories]
@@ -154,12 +155,14 @@ restart_fail_fast = true
 "LICENSE" = "/usr/share/licenses/k2-unlocked-config/LICENSE"
 "printer/klipper/models/k2-plus.cfg" = "/etc/k2-unlocked/defaults/klipper/K2Plus.cfg"
 "printer/klipper/models/k2-pro.cfg" = "/etc/k2-unlocked/defaults/klipper/K2Pro.cfg"
+"printer/klipper/models/k2.cfg" = "/etc/k2-unlocked/defaults/klipper/K2.cfg"
 "printer/klipper/calibration.cfg" = "/etc/k2-unlocked/defaults/klipper/calibration.cfg"
 "printer/klipper/dxc2.cfg" = "/etc/k2-unlocked/defaults/klipper/dxc2.cfg"
 "printer/klipper/printer-overrides.cfg" = "/etc/k2-unlocked/defaults/klipper/printer-overrides.cfg"
 "printer/klipper/cartographer-macros.cfg" = "/etc/k2-unlocked/defaults/klipper/cartographer-macros.cfg"
 "printer/klipper/models/cartographer-k2-plus.cfg" = "/etc/k2-unlocked/defaults/klipper/cartographer-K2Plus.cfg"
 "printer/klipper/models/cartographer-k2-pro.cfg" = "/etc/k2-unlocked/defaults/klipper/cartographer-K2Pro.cfg"
+"printer/klipper/models/cartographer-k2.cfg" = "/etc/k2-unlocked/defaults/klipper/cartographer-K2.cfg"
 "printer/klipper/micro-swiss-flowtech.cfg" = "/etc/k2-unlocked/defaults/klipper/micro-swiss-flowtech.cfg"
 "printer/klipper/macros.cfg" = "/etc/k2-unlocked/defaults/klipper/macros.cfg"
 "printer/klipper/prtouch.cfg" = "/etc/k2-unlocked/defaults/klipper/prtouch.cfg"

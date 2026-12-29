@@ -253,7 +253,7 @@ def write_settings_manifest(payload, layout):
                                   and ("/" in target or not target.endswith(".cfg")))
                 or (scope not in ("printer", "moonraker") and not target.startswith("k2-unlocked-services/"))):
             raise ValueError(f"Invalid model settings mapping: {source}")
-        for model in ("K2Plus", "K2Pro"):
+        for model in ("K2Plus", "K2Pro", "K2"):
             selected = source.replace("{model}", model)
             if selected not in sources:
                 raise ValueError(f"Missing model setting default: {selected}")
